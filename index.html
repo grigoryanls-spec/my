@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Российский завод силовых машин</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        /* Header Styles */
+        header {
+            background: linear-gradient(135deg, #1a3d7c 0%, #2c5ba9 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+            margin-bottom: 15px;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: bold;
+            color: white;
+        }
+        
+        .auth-buttons {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .auth-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .auth-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+        
+        .nav-menu li a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-menu li a:hover {
+            color: #ffd700;
+        }
+        
+        .callback-btn {
+            background: #ff6b00;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .callback-btn:hover {
+            background: #e55a00;
+        }
+        
+        /* Main Content Styles */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+        
+        .page-title {
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: #1a3d7c;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .company-title {
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #1a3d7c;
+        }
+        
+        .section-title {
+            font-size: 24px;
+            margin: 30px 0 15px;
+            color: #1a3d7c;
+        }
+        
+        .about-content {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+        
+        .about-text {
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+        
+        .highlight {
+            font-weight: bold;
+            color: #1a3d7c;
+        }
+        
+        .divider {
+            height: 1px;
+            background: #eaeaea;
+            margin: 30px 0;
+        }
+        
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .product-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .product-image {
+            height: 180px;
+            background: #eaeaea;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #777;
+            font-size: 14px;
+        }
+        
+        .product-content {
+            padding: 20px;
+        }
+        
+        .product-title {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: #1a3d7c;
+        }
+        
+        .product-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 14px;
+        }
+        
+        .product-link {
+            display: inline-block;
+            color: #ff6b00;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .product-link:hover {
+            color: #e55a00;
+        }
+        
+        .product-link i {
+            margin-left: 5px;
+            transition: transform 0.3s;
+        }
+        
+        .product-link:hover i {
+            transform: translateX(3px);
+        }
+        
+        /* Footer Styles */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+        }
+        
+        .footer-section h3 {
+            margin-bottom: 20px;
+            font-size: 18px;
+            color: #ffd700;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+        }
+        
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-section ul li a {
+            color: #ddd;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-section ul li a:hover {
+            color: #ffd700;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            margin-top: 30px;
+            border-top: 1px solid #3a506b;
+            color: #aaa;
+            font-size: 14px;
+        }
+        
+        /* Back Button */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 20px;
+            text-decoration: none;
+            color: #1a3d7c;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .back-button:hover {
+            color: #ff6b00;
+        }
+        
+        .back-button i {
+            margin-right: 5px;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .top-bar, nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .nav-menu {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="top-bar">
+            <div class="logo">ПИОНЕР</div>
+            <div class="auth-buttons">
+                <button class="auth-btn">Sign up</button>
+                <button class="auth-btn">Log in</button>
+            </div>
+        </div>
+        
+        <nav>
+            <ul class="nav-menu">
+                <li><a href="#" class="active">Главная</a></li>
+                <li><a href="#about">О предприятии</a></li>
+                <li><a href="#products">Продукция</a></li>
+                <li><a href="#services">Услуги</a></li>
+                <li><a href="#support">Поддержка</a></li>
+                <li><a href="#geography">География поставок</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+            <button class="callback-btn">ПЕРЕЗВОНИТЕ МНЕ</button>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Home Page -->
+        <section id="home">
+            <h1 class="company-title">Российский завод силовых машин</h1>
+            <div class="main-banner" style="margin-bottom: 30px;">
+                <img src="images/db5e5e121d7520e3ea26c608f72ead4b620c41a6.jpg" alt="Наш завод"
+                style="width: 100%; border-radius: 8px;> 
+                </div>
+        
+                
+            
+            
+                <img src="images/factory-banner.jpg"
+            <div class="about-content">
+                <h2 class="section-title">О предприятии</h2>
+                <p class="about-text">
+                    За 20 лет развития в структуре завода сформирован мощный производственный потенциал, научно-технический центр, 
+                    полиавтоматизированные лаборатории, современная база, учебный центр и широкая сеть региональных и международных 
+                    представительств в Российской Федерации, Республике Беларусь, Узбекистане и Казахстане.
+                </p>
+                <p class="about-text">
+                    В настоящее время ИПП «ПИОНЕР» реализует несколько проектов по поддержанию серийных разработок наших приборов, 
+                    признанные в наибольшей степени удовлетворять возрастающие требования наших заказчиков.
+                </p>
+                <p class="about-text">
+                    В ассортименте ИПП «ПИОНЕР» продукции найдется все, что необходимо для успешного решения задачи автоматизации 
+                    технологических процессов на любом предприятии. Все средства измерения производства «ПИОНЕР» внесены в государственный 
+                    реестр СИ и имеют необходимые разрешительные документы.
+                </p>
+            </div>
+            
+            <div class="divider"></div>
+            
+            <!-- Products Preview -->
+            <h2 class="section-title">Наша продукция</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                    </div>
+                    <div class="main-banner" style="margin-bottom: 30px;">
+                <img src="images/b26fdb591c54bdcb3fb03d1ec0dd449d55f4fc7f.png"Сигнализатор уровня"
+                style="width: 100%; border-radius: 8px;> 
+                        <i class="fas fa-tachometer-alt fa-3x" style="color: #1a3d7c;"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Сигнализатор уровня</h3>
+                        <a href="#products" class="fas fa-arrow-right>"</i></a>
+                        <p class="product-description">Высокоточные приборы для контроля уровня жидкостей и сыпучих материалов</p>
+                        <a href="#products" class="product-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-compress-arrows-alt fa-3x" style="color: #1a3d7c;"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Датчики давления</h3>
+                        <p class="product-description">Точные и надежные датчики для измерения давления в различных средах</p>
+                        <a href="#products" class="product-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Products Page -->
+        <section id="products" style="display: none;">
+            <a href="#home" class="back-button"><i class="fas fa-arrow-left"></i> Назад</a>
+            <h1 class="page-title">Продукция</h1>
+            
+            <div class="products-grid">
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-tachometer-alt fa-3x" style="color: #1a3d7c;"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Сигнализатор уровня</h3>
+                        <p class="product-description">Высокоточные приборы для контроля уровня жидкостей и сыпучих материалов в различных промышленных условиях.</p>
+                        <a href="#" class="product-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-compress-arrows-alt fa-3x" style="color: #1a3d7c;"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Датчики давления</h3>
+                        <p class="product-description">Точные и надежные датчики для измерения давления в различных средах и условиях эксплуатации.</p>
+                        <a href="#" class="product-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-sliders-h fa-3x" style="color: #1a3d7c;"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">ПИД-регуляторы</h3>
+                        <p class="product-description">Пропорционально-интегрально-дифференциальные регуляторы для точного управления процессами.</p>
+                        <a href="#" class="product-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-tools fa-3x" style="color: #1a3d7c;"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Калибратор давления</h3>
+                        <p class="product-description">Профессиональное оборудование для калибровки и поверки приборов измерения давления.</p>
+                        <a href="#" class="product-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-wind fa-3x" style="color: #1a3d7c;"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Корректор расхода газа</h3>
+                        <p class="product-description">Точные приборы для измерения и коррекции расхода газа в промышленных системах.</p>
+                        <a href="#" class="product-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                
+                <div class="product-card">
+                    <div class="product-image">
+                        <i class="fas fa-gauge-high fa-3x" style="color: #1a3d7c;"></i>
+                    </div>
+                    <div class="product-content">
+                        <h3 class="product-title">Манометры</h3>
+                        <p class="product-description">Широкий ассортимент манометров для измерения давления в различных диапазонах.</p>
+                        <a href="#" class="product-link">Подробнее <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>О компании</h3>
+                <p>Российский завод силовых машин - ведущий производитель промышленного оборудования и контрольно-измерительных приборов.</p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Продукция</h3>
+                <ul>
+                    <li><a href="#products">Сигнализаторы уровня</a></li>
+                    <li><a href="#products">Датчики давления</a></li>
+                    <li><a href="#products">ПИД-регуляторы</a></li>
+                    <li><a href="#products">Калибраторы</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Контакты</h3>
+                <ul>
+                    <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Промышленная, 15</li>
+                    <li><i class="fas fa-phone"></i> +7 (495) 123-45-67</li>
+                    <li><i class="fas fa-envelope"></i> info@zavod-pioner.ru</li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2023 Российский завод силовых машин "ПИОНЕР". Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Навигация между разделами
+        document.addEventListener('DOMContentLoaded', function() {
+            // Показать главную страницу по умолчанию
+            showSection('home');
+            
+            // Обработчики для навигационного меню
+            document.querySelectorAll('nav a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = this.getAttribute('href').substring(1);
+                    showSection(target);
+                });
+            });
+            
+            // Обработчик для кнопки "Перезвоните мне"
+            document.querySelector('.callback-btn').addEventListener('click', function() {
+                alert('Мы перезвоним вам в ближайшее время!');
+            });
+            
+            // Обработчики для кнопок авторизации
+            document.querySelectorAll('.auth-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    alert('Функционал авторизации находится в разработке');
+                });
+            });
+            
+            // Функция для отображения нужного раздела
+            function showSection(sectionId) {
+                // Скрыть все разделы
+                document.querySelectorAll('section').forEach(section => {
+                    section.style.display = 'none';
+                });
+                
+                // Показать выбранный раздел
+                document.getElementById(sectionId).style.display = 'block';
+                
+                // Обновить активную ссылку в навигации
+                document.querySelectorAll('nav a').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + sectionId) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
